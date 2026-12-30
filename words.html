@@ -17,7 +17,7 @@ permalink: /words/
         <li>
           <span class="post-date" style="display: inline;">{{ post.date | date: "%b %d, %Y" }}</span> - 
           {% if post.external_url %}
-            <a href="{{ post.external_url }}">{{ post.title }}</a> <a href="{{ post.url | relative_url }}" title="Permalink">&#8776;</a>
+            <a class="external-link" href="{{ post.external_url }}">{{ post.title }}</a> <a href="{{ post.url | relative_url }}" title="Permalink">&#8776;</a>
           {% else %}
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
           {% endif %}

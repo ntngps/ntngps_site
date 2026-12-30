@@ -5,7 +5,7 @@ layout: default
 <div class="post">
   <h1 class="post-title">
     {% if page.external_url %}
-      <a href="{{ page.external_url }}">{{ page.title }}</a>
+      <a class="external-link" href="{{ page.external_url }}">{{ page.title }}</a>
     {% else %}
       {{ page.title }}
     {% endif %}

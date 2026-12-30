@@ -122,6 +122,13 @@ a {
   text-decoration: none;
 }
 
+/* Underline external links by default */
+a.external-link,
+a[href^="http://" i]:not([href^="http://ntngps.com" i]):not([href^="http://www.ntngps.com" i]):not([href^="http://localhost" i]):not([href^="http://127.0.0.1" i]):not([href^="http://0.0.0.0" i]),
+a[href^="https://" i]:not([href^="https://ntngps.com" i]):not([href^="https://www.ntngps.com" i]):not([href^="https://localhost" i]):not([href^="https://127.0.0.1" i]) {
+  text-decoration: underline;
+}
+
 a:hover,
 a:focus {
   color: var(--lanyon-link-hover-color);
@@ -291,6 +298,10 @@ code {
 #search-results li a:hover {
   background: var(--lanyon-code-bg);
   text-decoration: none;
+}
+
+#search-results li a.external-link .search-result-title {
+  text-decoration: underline;
 }
 
 .search-result-title {
