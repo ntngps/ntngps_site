@@ -17,10 +17,10 @@ title: Home
     <span class="post-date">{{ post.date | date_to_string }}</span>
 
     {% if post.content contains '<!--more-->' %}
-      {{ post.excerpt }}
+      {{ post.excerpt | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<iframe ', '<iframe loading="lazy" ' }}
       <a class="read-more" href="{{ post.url | absolute_url }}">Read more &rarr;</a>
     {% else %}
-      {{ post.content }}
+      {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<iframe ', '<iframe loading="lazy" ' }}
     {% endif %}
   </div>
   {% endfor %}

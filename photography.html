@@ -4,11 +4,17 @@ title: Photography
 permalink: /photography/
 ---
 
+{% assign photo_index = 0 %}
 {% for post in site.posts %}
   {% assign path_parts = post.path | split: '/' %}
   {% if path_parts.size >= 3 and path_parts[1] == 'photography' %}
+  {% assign photo_index = photo_index | plus: 1 %}
   <div class="photo-post">
-    {{ post.content }}
+    {% if photo_index == 1 %}
+      {{ post.content | replace: '<img ', '<img decoding="async" ' }}
+    {% else %}
+      {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+    {% endif %}
     <p class="post-date">{{ post.date | date: "%b %d, %Y" }} — {{ post.title }}</p>
   </div>
   {% endif %}

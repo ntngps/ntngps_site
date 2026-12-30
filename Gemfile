@@ -14,7 +14,6 @@ gem "jekyll", "~> 4.4.1"
 # If you have any plugins, put them here!
 group :jekyll_plugins do
   gem "jekyll-sitemap"
-  gem "jekyll-seo-tag"
   gem "logger"
   gem "jekyll-paginate"
 end

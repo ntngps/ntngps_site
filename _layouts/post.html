@@ -10,10 +10,10 @@ layout: default
       {{ page.title }}
     {% endif %}
   </h1>
-  <span class="post-date">{{ page.date | date_to_string }}</span>{% if page.external_url %} <a class="post-permalink" href="{{ page.url | absolute_url }}" title="Permalink">&#8776;</a>{% endif %}
-  {{ content }}
+  <span class="post-date">{{ page.date | date_to_string }}{% if page.external_url %} <a class="post-permalink" href="{{ page.url | absolute_url }}" title="Permalink">&#8776;</a>{% endif %}</span>
+  {{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' | replace: '<iframe ', '<iframe loading="lazy" ' }}
   {% if page.tags.size > 0 %}
-  <div class="post-tags" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee;">
+  <div class="post-tags">
     <strong>Tags: </strong>
     {% for tag in page.tags %}
       <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}" style="margin-right: 8px;">
