@@ -120,6 +120,8 @@ body {
 a {
   color: var(--lanyon-link-color);
   text-decoration: none;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
 }
 
 /* Underline external links by default */
@@ -302,6 +304,8 @@ code {
 
 #search-results li a.external-link .search-result-title {
   text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
 }
 
 .search-result-title {
